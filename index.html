@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uma perguntinha 👀❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffb6c9, #ff6f91, #ffccd5);
+}
+
+.card {
+    width: 90%;
+    max-width: 430px;
+    padding: 45px 25px;
+    text-align: center;
+    background: rgba(255,255,255,.9);
+    border-radius: 25px;
+    box-shadow: 0 15px 50px rgba(120,0,40,.2);
+    position: relative;
+    z-index: 2;
+    animation: aparecer 1s ease;
+}
+
+.heart {
+    font-size: 65px;
+    margin-bottom: 20px;
+    animation: pulsar 1.2s infinite;
+}
+
+h1 {
+    color: #e84368;
+    font-size: 29px;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #777;
+    font-size: 16px;
+    margin-bottom: 35px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+button {
+    border: none;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+#sim {
+    background: #ff477e;
+    color: white;
+    box-shadow: 0 5px 15px #ff9bb5;
+}
+
+#nao {
+    background: #eee;
+    color: #555;
+    position: relative;
+}
+
+#resultado {
+    display: none;
+    margin-top: 25px;
+    color: #e84368;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.heart-bg {
+    position: fixed;
+    color: rgba(255,255,255,.6);
+    font-size: 25px;
+    animation: subir linear infinite;
+    pointer-events: none;
+}
+
+@keyframes pulsar {
+    50% { transform: scale(1.2); }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes subir {
+    from {
+        transform: translateY(110vh) rotate(0deg);
+    }
+    to {
+        transform: translateY(-10vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="heart">❤️</div>
+
+    <h1>Eu posso rastrear você? 👀</h1>
+
+    <p>Responda com sinceridade...</p>
+
+    <div class="buttons">
+        <button id="sim">SIM ❤️</button>
+        <button id="nao">NÃO 💔</button>
+    </div>
+
+    <div id="resultado">
+        KKKKK sabia que você ia aceitar! 👀❤️
+        <br><br>
+        É brincadeira, viu? 🥹
+    </div>
+
+</div>
+
+<script>
+const nao = document.getElementById("nao");
+
+function fugir() {
+    const largura = window.innerWidth - nao.offsetWidth - 20;
+    const altura = window.innerHeight - nao.offsetHeight - 20;
+
+    nao.style.position = "fixed";
+
+    nao.style.left =
+        Math.max(10, Math.random() * largura) + "px";
+
+    nao.style.top =
+        Math.max(10, Math.random() * altura) + "px";
+}
+
+// Computador
+nao.addEventListener("mouseenter", fugir);
+
+// Celular
+nao.addEventListener("touchstart", function(event) {
+    event.preventDefault();
+    fugir();
+}, { passive: false });
+
+// Resposta SIM
+document.getElementById("sim").addEventListener("click", function() {
+
+    document.querySelector("h1").innerText = "AAAAA! ❤️";
+
+    document.querySelector("p").style.display = "none";
+
+    document.querySelector(".buttons").style.display = "none";
+
+    document.getElementById("resultado").style.display = "block";
+
+});
+
+// Corações flutuando
+for (let i = 0; i < 20; i++) {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart-bg";
+    heart.innerText = "♥";
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.animationDuration =
+        (5 + Math.random() * 8) + "s";
+
+    heart.style.animationDelay =
+        Math.random() * 5 + "s";
+
+    document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
